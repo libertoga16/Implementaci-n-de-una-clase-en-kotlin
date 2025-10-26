@@ -1,0 +1,58 @@
+// Clase que representa un punto en el plano cartesiano 2D
+class Punto(var x: Double, var y: Double) {
+
+    // Constructor secundario: inicializa el punto en (0, 0)
+    constructor() : this(0.0, 0.0)
+
+    // Mueve el punto a una nueva posición
+    fun mover(nuevaX: Double, nuevaY: Double) {
+        x = nuevaX
+        y = nuevaY
+    }
+
+    // Calcula la distancia entre este punto y otro
+    fun distancia(otro: Punto): Double {
+        val dx = x - otro.x
+        val dy = y - otro.y
+        return kotlin.math.sqrt(dx * dx + dy * dy)
+    }
+
+    // Sobrecarga del operador + para sumar dos puntos
+    operator fun plus(otro: Punto) = Punto(x + otro.x, y + otro.y)
+
+    // Sobrecarga del operador - para restar dos puntos
+    operator fun minus(otro: Punto) = Punto(x - otro.x, y - otro.y)
+
+    // Compara si dos puntos son iguales
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is Punto) return false
+        return x == other.x && y == other.y
+    }
+
+    // Representación en texto del punto
+    override fun toString() = "Punto(x=$x, y=$y)"
+}
+
+fun main() {
+    val p1 = Punto(3.0, 4.0)
+    val p2 = Punto(1.0, 2.0)
+    val p3 = Punto() // Punto inicializado en (0,0)
+
+    println("P1: $p1")
+    println("P2: $p2")
+    println("P3 (por defecto): $p3")
+
+    println("Distancia entre P1 y P2: ${p1.distancia(p2)}")
+
+    val suma = p1 + p2
+    val resta = p1 - p2
+
+    println("P1 + P2 = $suma")
+    println("P1 - P2 = $resta")
+
+    println("¿P1 es igual a P2? ${p1 == p2}")
+
+    p3.mover(5.0, 5.0)
+    println("P3 movido: $p3")
+}
